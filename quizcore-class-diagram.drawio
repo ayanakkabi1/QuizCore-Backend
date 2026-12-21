@@ -1,0 +1,126 @@
+<mxfile host="65bd71144e">
+    <diagram id="quizcore-uml-classes" name="QuizCore - Class Diagram">
+        <mxGraphModel dx="598" dy="392" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1600" pageHeight="1000" math="0" shadow="0">
+            <root>
+                <mxCell id="0"/>
+                <mxCell id="1" parent="0"/>
+                <mxCell id="user-class" parent="1" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=28;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;fillColor=#dae8fc;strokeColor=#6c8ebf;" value="User" vertex="1">
+                    <mxGeometry height="190" width="240" x="40" y="60" as="geometry"/>
+                </mxCell>
+                <mxCell id="user-attrs" parent="user-class" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=6;spacingRight=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;" value="+ _id: ObjectId&#xa;+ name: string&#xa;+ email: string&#xa;- passwordHash: string&#xa;+ role: Role (TRAINER | LEARNER)&#xa;+ createdAt: Date&#xa;+ updatedAt: Date" vertex="1">
+                    <mxGeometry height="114" width="240" y="28" as="geometry"/>
+                </mxCell>
+                <mxCell id="user-sep" parent="user-class" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;strokeColor=#6c8ebf;" value="" vertex="1">
+                    <mxGeometry height="8" width="240" y="142" as="geometry"/>
+                </mxCell>
+                <mxCell id="user-methods" parent="user-class" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=6;spacingRight=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;" value="+ register()&#xa;+ login()&#xa;+ getProfile()" vertex="1">
+                    <mxGeometry height="40" width="240" y="150" as="geometry"/>
+                </mxCell>
+                <mxCell id="class-class" parent="1" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=28;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;fillColor=#d5e8d4;strokeColor=#82b366;" value="Class" vertex="1">
+                    <mxGeometry height="190" width="240" x="380" y="60" as="geometry"/>
+                </mxCell>
+                <mxCell id="class-attrs" parent="class-class" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=6;spacingRight=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;" value="+ _id: ObjectId&#xa;+ name: string&#xa;+ description?: string&#xa;+ code: string&#xa;+ trainerId: ObjectId&#xa;+ memberIds: ObjectId[]&#xa;+ createdAt: Date&#xa;+ updatedAt: Date" vertex="1">
+                    <mxGeometry height="122" width="240" y="28" as="geometry"/>
+                </mxCell>
+                <mxCell id="class-sep" parent="class-class" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;strokeColor=#82b366;" value="" vertex="1">
+                    <mxGeometry height="8" width="240" y="150" as="geometry"/>
+                </mxCell>
+                <mxCell id="class-methods" parent="class-class" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=6;spacingRight=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;" value="+ create()&#xa;+ update()&#xa;+ getMembers()" vertex="1">
+                    <mxGeometry height="32" width="240" y="158" as="geometry"/>
+                </mxCell>
+                <mxCell id="inv-class" parent="1" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=28;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;fillColor=#fff2cc;strokeColor=#d6b656;" value="Invitation" vertex="1">
+                    <mxGeometry height="190" width="260" x="380" y="340" as="geometry"/>
+                </mxCell>
+                <mxCell id="inv-attrs" parent="inv-class" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=6;spacingRight=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;" value="+ _id: ObjectId&#xa;+ classId: ObjectId&#xa;+ learnerId: ObjectId&#xa;+ invitedBy: ObjectId&#xa;+ status: InvitationStatus (PENDING | ACCEPTED | DECLINED)&#xa;+ createdAt: Date&#xa;+ updatedAt: Date" vertex="1">
+                    <mxGeometry height="114" width="260" y="28" as="geometry"/>
+                </mxCell>
+                <mxCell id="inv-sep" parent="inv-class" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;strokeColor=#d6b656;" value="" vertex="1">
+                    <mxGeometry height="8" width="260" y="142" as="geometry"/>
+                </mxCell>
+                <mxCell id="inv-methods" parent="inv-class" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=6;spacingRight=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;" value="+ send()&#xa;+ accept()&#xa;+ decline()" vertex="1">
+                    <mxGeometry height="40" width="260" y="150" as="geometry"/>
+                </mxCell>
+                <mxCell id="quiz-class" parent="1" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=28;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;fillColor=#e1d5e7;strokeColor=#9673a6;" value="Quiz" vertex="1">
+                    <mxGeometry height="190" width="250" x="760" y="60" as="geometry"/>
+                </mxCell>
+                <mxCell id="quiz-attrs" parent="quiz-class" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=6;spacingRight=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;" value="+ _id: ObjectId&#xa;+ title: string&#xa;+ description?: string&#xa;+ classId: ObjectId&#xa;+ trainerId: ObjectId&#xa;+ status: QuizStatus (DRAFT | PUBLISHED | CLOSED)&#xa;+ createdAt: Date&#xa;+ updatedAt: Date" vertex="1">
+                    <mxGeometry height="122" width="250" y="28" as="geometry"/>
+                </mxCell>
+                <mxCell id="quiz-sep" parent="quiz-class" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;strokeColor=#9673a6;" value="" vertex="1">
+                    <mxGeometry height="8" width="250" y="150" as="geometry"/>
+                </mxCell>
+                <mxCell id="quiz-methods" parent="quiz-class" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=6;spacingRight=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;" value="+ publish()&#xa;+ close()&#xa;+ updateDraft()" vertex="1">
+                    <mxGeometry height="32" width="250" y="158" as="geometry"/>
+                </mxCell>
+                <mxCell id="question-class" parent="1" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=28;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;fillColor=#f8cecc;strokeColor=#b85450;" value="Question" vertex="1">
+                    <mxGeometry height="210" width="280" x="1120" y="60" as="geometry"/>
+                </mxCell>
+                <mxCell id="question-attrs" parent="question-class" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=6;spacingRight=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;" value="+ _id: ObjectId&#xa;+ quizId: ObjectId&#xa;+ type: QuestionType (QCM | EXPLAIN)&#xa;+ prompt: string&#xa;+ points: number&#xa;+ isMultipleChoice?: boolean&#xa;+ options?: { text: string; isCorrect: boolean }[]&#xa;+ gradingGuidelines?: string&#xa;+ createdAt: Date" vertex="1">
+                    <mxGeometry height="140" width="280" y="28" as="geometry"/>
+                </mxCell>
+                <mxCell id="question-sep" parent="question-class" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;strokeColor=#b85450;" value="" vertex="1">
+                    <mxGeometry height="8" width="280" y="168" as="geometry"/>
+                </mxCell>
+                <mxCell id="question-methods" parent="question-class" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=6;spacingRight=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;" value="+ addToQuiz()&#xa;+ update()&#xa;+ remove()" vertex="1">
+                    <mxGeometry height="34" width="280" y="176" as="geometry"/>
+                </mxCell>
+                <mxCell id="attempt-class" parent="1" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=28;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;fillColor=#ffe6cc;strokeColor=#d79b00;" value="Attempt" vertex="1">
+                    <mxGeometry height="210" width="280" x="760" y="340" as="geometry"/>
+                </mxCell>
+                <mxCell id="attempt-attrs" parent="attempt-class" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=6;spacingRight=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;" value="+ _id: ObjectId&#xa;+ quizId: ObjectId&#xa;+ learnerId: ObjectId&#xa;+ status: AttemptStatus (PENDING_GRADING | GRADED)&#xa;+ totalScore?: number&#xa;+ maxScore: number&#xa;+ percentage?: number&#xa;+ submittedAt: Date&#xa;+ gradedAt?: Date" vertex="1">
+                    <mxGeometry height="140" width="280" y="28" as="geometry"/>
+                </mxCell>
+                <mxCell id="attempt-sep" parent="attempt-class" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;strokeColor=#d79b00;" value="" vertex="1">
+                    <mxGeometry height="8" width="280" y="168" as="geometry"/>
+                </mxCell>
+                <mxCell id="attempt-methods" parent="attempt-class" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=6;spacingRight=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;" value="+ submit()&#xa;+ calculateFinalScore()&#xa;+ getResults()" vertex="1">
+                    <mxGeometry height="34" width="280" y="176" as="geometry"/>
+                </mxCell>
+                <mxCell id="answer-class" parent="1" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=28;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;fillColor=#f5f5f5;strokeColor=#666666;fontColor=#333333;" value="Answer" vertex="1">
+                    <mxGeometry height="210" width="280" x="1120" y="340" as="geometry"/>
+                </mxCell>
+                <mxCell id="answer-attrs" parent="answer-class" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=6;spacingRight=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;" value="+ _id: ObjectId&#xa;+ attemptId: ObjectId&#xa;+ questionId: ObjectId&#xa;+ selectedOptions?: string[]&#xa;+ textResponse?: string&#xa;+ score?: number&#xa;+ trainerComment?: string&#xa;+ isGraded: boolean" vertex="1">
+                    <mxGeometry height="140" width="280" y="28" as="geometry"/>
+                </mxCell>
+                <mxCell id="answer-sep" parent="answer-class" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;strokeColor=#666666;" value="" vertex="1">
+                    <mxGeometry height="8" width="280" y="168" as="geometry"/>
+                </mxCell>
+                <mxCell id="answer-methods" parent="answer-class" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=6;spacingRight=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;" value="+ autoGradeQcm()&#xa;+ manualGradeExplain()" vertex="1">
+                    <mxGeometry height="34" width="280" y="176" as="geometry"/>
+                </mxCell>
+                <mxCell id="rel-user-class" edge="1" parent="1" source="user-class" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=open;endFill=0;" target="class-class" value="gère (1 .. 0..*)">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="rel-user-inv" edge="1" parent="1" source="user-class" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=open;endFill=0;" target="inv-class" value="reçoit (1 .. 0..*)">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="rel-class-inv" edge="1" parent="1" source="class-class" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=open;endFill=0;" target="inv-class" value="concerne (1 .. 0..*)">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="rel-class-quiz" edge="1" parent="1" source="class-class" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=open;endFill=0;" target="quiz-class" value="contient (1 .. 0..*)">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="rel-quiz-question" edge="1" parent="1" source="quiz-class" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;startArrow=diamondThin;startFill=1;endArrow=open;endFill=0;" target="question-class" value="compose (1 .. 1..*)">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="rel-quiz-attempt" edge="1" parent="1" source="quiz-class" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=open;endFill=0;" target="attempt-class" value="tentatives (1 .. 0..*)">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="rel-user-attempt" edge="1" parent="1" source="user-class" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=open;endFill=0;" target="attempt-class" value="soumet (1 .. 0..*)">
+                    <mxGeometry relative="1" as="geometry">
+                        <Array as="points">
+                            <mxPoint x="160" y="590"/>
+                            <mxPoint x="900" y="590"/>
+                        </Array>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="rel-attempt-answer" edge="1" parent="1" source="attempt-class" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;startArrow=diamondThin;startFill=1;endArrow=open;endFill=0;" target="answer-class" value="contient (1 .. 1..*)">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="rel-question-answer" edge="1" parent="1" source="question-class" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=open;endFill=0;" target="answer-class" value="répond à (1 .. 0..*)">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+            </root>
+        </mxGraphModel>
+    </diagram>
+</mxfile>
